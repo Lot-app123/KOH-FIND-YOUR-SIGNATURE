@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIND YOUR SIGNATURE · โก๋แก่</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3dc;--fg:#1d1512;--card:#fffaf0;--line:#1d1512;--acc:#d9302c;--mut:#6b5a50;--track:#e9d9bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110f;--fg:#fbefe0;--card:#2a1e19;--line:#fbefe0;--mut:#c4b2a4;--track:#4a3a32}}
+:root[data-theme="dark"]{--bg:#17110f;--fg:#fbefe0;--card:#2a1e19;--line:#fbefe0;--mut:#c4b2a4;--track:#4a3a32}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Kanit,"Noto Sans Thai",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit}
+#app{max-width:480px;margin:0 auto;padding:18px 18px 48px}
+h1{font-size:46px;line-height:1;margin:18px 0 6px;font-weight:800;letter-spacing:-1px;color:var(--acc);text-shadow:3px 3px 0 var(--line)}
+h2{font-size:23px;line-height:1.3;margin:22px 0 14px;font-weight:800}
+p{line-height:1.55;margin:8px 0}
+.mut{color:var(--mut);font-size:14px}
+.btn{display:block;width:100%;padding:15px;margin:14px 0;border:3px solid var(--line);border-radius:16px;background:var(--acc);color:#fff;font-size:20px;font-weight:800;box-shadow:4px 4px 0 var(--line)}
+.btn.alt{background:var(--card);color:var(--fg)}
+.btn:active,.opt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.6}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin:11px 0;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font-size:17px;font-weight:500;line-height:1.35;box-shadow:3px 3px 0 var(--line)}
+.bar{height:12px;border:3px solid var(--line);border-radius:9px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid .opt{margin:0;padding:12px 0;text-align:center;font-size:15px;font-weight:600}
+.hero{border:4px solid var(--line);border-radius:22px;padding:20px;color:#fff;box-shadow:5px 5px 0 var(--line);text-align:center}
+.hero .em{font-size:64px;line-height:1.1}
+.hero .big{font-size:32px;font-weight:800;line-height:1.2;margin:4px 0}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.row b{width:86px;font-weight:600}
+.row .bar{flex:1}
+.row span{width:30px;text-align:right;font-weight:800}
+.field{width:100%;padding:13px 14px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font-size:18px;box-sizing:border-box}
+.pv{display:none;width:120px;height:120px;object-fit:cover;border:3px solid var(--line);border-radius:14px;margin:10px 0}
+.cardimg{display:block;width:100%;border-radius:18px;margin:14px 0}
+.link{background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline;padding:8px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+const F=[
+{n:'กุ้ง',k:'ชิลๆ',line:'สายชิล',c:'#EE7B2D',c2:'#F7B45E',e:'🦐',noun:'PRAWN',ab:['ปรับโหมดทั้งแก๊ง','ให้ใจเย็น ไม่มีใครรีบ'],msg:'ใจเย็นๆ แล้วหยิบกุ้งสักซอง วันนี้ไม่ต้องรีบ'},
+{n:'โนริวาซาบิ',k:'ซ่า จัดจ้าน',line:'สายซ่า',c:'#5FA92A',c2:'#A5D84E',e:'🗻',noun:'WASABI',ab:['ซ่าถึงจมูก ปลุกวง','ที่เงียบให้ตื่นทันที'],msg:'อยากซ่าให้สุด วาซาบิจัดให้'},
+{n:'กะทิ',k:'สนุก กวนๆ',line:'สายกวน',c:'#D9302C',c2:'#F0605A',e:'🥥',noun:'COCO',ab:['ปั่นมุกพังแต่ทุกคนขำ','ห้องเงียบกลายเป็นห้องฮา'],msg:'กะทิหวานมันกวนๆ เข้ากับคนปั่นมุกอย่างคุณ'},
+{n:'ไก่',k:'เข้าถึงง่าย',line:'สายเฟรนด์ลี่',c:'#2C8F4B',c2:'#5CC47C',e:'🐓',noun:'ROOSTER',ab:['คุยกับใครก็เข้ากัน','เป็นกาวใจของทั้งโต๊ะ'],msg:'รสไก่ใครก็รัก เหมือนคุณนั่นแหละ'},
+{n:'บาบีคิว',k:'หลากหลาย',line:'สายมิกซ์',c:'#A82622',c2:'#D9553F',e:'🍢',noun:'SKEWER',ab:['ผสมทุกสไตล์เป็นของตัวเอง','ไปได้ทุกวง ทุกแก๊ง'],msg:'บาบีคิวหลากหลายเหมือนคุณ ไปได้ทุกกลุ่ม'}];
+const BASE={INFP:0,ISFP:0,ISTP:0,ISFJ:0,ENTJ:1,ESTP:1,INTJ:1,ESTJ:1,ENFP:2,ESFP:2,ENTP:2,ESFJ:3,ENFJ:3,ISTJ:3,INFJ:4,INTP:4};
+const TT={INTJ:['MASTER','สมองกลประจำแก๊ง'],INTP:['GLITCH','นักคิดตัวป่วน'],ENTJ:['BOSS','หัวหน้าแก๊งตัวจริง'],ENTP:['REBEL','จอมเถียงสายครีเอท'],INFJ:['ECHO','ที่ปรึกษาใจเย็น'],INFP:['DREAMY','นักฝันประจำห้อง'],ENFJ:['HERO','แม่เหล็กของแก๊ง'],ENFP:['CHAOS','จอมกวนประจำแก๊ง'],ISTJ:['STEADY','เสาหลักที่ไม่เคยพลาด'],ISFJ:['COZY','คนดูแลทุกคน'],ESTJ:['CAPTAIN','ผู้คุมจังหวะ'],ESFJ:['BUDDY','เพื่อนสนิททั้งซอย'],ISTP:['COOL','สายลุยเงียบๆ'],ISFP:['SOFT','ศิลปินสบายๆ'],ESTP:['TURBO','ตัวตึงสายลุย'],ESFP:['PARTY','ตัวปาร์ตี้ตัวจริง']};
+const MBQ=[
+{q:'แก๊งชวนไปเฟสติวัลปลายสัปดาห์ คุณ…',a:[['ไปสิ ยิ่งคนเยอะยิ่งดี','E'],['ไปได้ แต่ขอมีมุมสงบ หรือไปกับคนสนิท','I']]},
+{q:'ได้ฟังเพลงใหม่ที่ถูกใจ คุณสนใจอะไรก่อน',a:[['จังหวะ เสียง ท่อนฮุกติดหู','S'],['ความหมาย เรื่องราว จินตนาการ','N']]},
+{q:'เพื่อนอยากเปลี่ยนเพลย์ลิสต์ปาร์ตี้ ที่ไม่ตรงใจคุณ',a:[['ดูเหตุผลว่าเพลงไหนเวิร์กกับคนส่วนใหญ่','T'],['ดูอารมณ์เพื่อนก่อน เอาที่ทุกคนสบายใจ','F']]},
+{q:'วางแผนไปคอนเสิร์ต คุณเป็นแบบไหน',a:[['จัดตารางล่วงหน้า ซื้อบัตรไว','J'],['ไปดูหน้างาน ตามอารมณ์','P']]}];
+const PQ=[
+{q:'เพลย์ลิสต์ช่วงนี้ของคุณคือ…',a:[['อะคูสติก ลอไฟ ฟังแล้วใจนิ่ง',0],['แรงๆ จัดจ้าน อิเล็กทรอนิกส์',1],['เพลงฮาๆ มีมๆ ฟังแล้วอมยิ้ม',2],['เพลงฮิตที่ร้องตามได้ทุกคน',3],['สุ่มมั่วทุกแนว',4]]},
+{q:'ในแก๊ง คุณคือ…',a:[['คนนั่งชิลดูเพื่อนเฮฮา',0],['คนท้าให้ลองของแปลก',1],['คนที่ทำให้ทุกคนขำ',2],['คนที่ใครก็คุยด้วยได้',3],['คนที่ไปได้ทุกกลุ่ม',4]]},
+{q:'วันนี้อยากได้ฟีลไหน',tie:1,a:[['ชิลๆ',0],['ซ่า จัดจ้าน',1],['สนุก กวนๆ',2],['เข้าถึงง่าย',3],['หลากหลาย',4]]}];
+let st;
+function reset(){st={path:'',mb:'',ax:[],pts:[0,0,0,0,0],q7:-1,photo:null,stats:[],w:0,mix:false}}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const head=(i,n)=>'<div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>';
+function intro(){reset();
+app.innerHTML='<h1>FIND YOUR<br>SIGNATURE</h1><p style="font-size:19px;font-weight:600">โก๋แก่ มัน Signature…มันส์ Together</p><p>ตอบสั้นๆ 1 นาที รู้สไตล์ รู้รสที่ใช่ แล้วให้พี่โก๋ออก Signature Card ใบเดียวในโลกให้คุณ</p><button class="btn" id="b1">ยังไม่รู้ MBTI เริ่มเลย</button><button class="btn alt" id="b2">ฉันรู้ MBTI ของตัวเองแล้ว</button><p class="mut">ผลเพื่อความสนุก ไม่ใช่การประเมินทางจิตวิทยา · ต้นแบบสำหรับดูไอเดีย</p>';
+document.getElementById('b1').onclick=()=>{st.path='B';ask(0)};
+document.getElementById('b2').onclick=pickMB}
+function pickMB(){
+app.innerHTML=head(0,1)+'<h2>MBTI ของคุณคืออะไร</h2><div class="grid">'+Object.keys(BASE).map(k=>'<button class="opt" data-k="'+k+'">'+k+'</button>').join('')+'</div>';
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.path='A';st.mb=b.dataset.k;ask(0)})}
+function ask(i){const L=st.path==='B'?MBQ.concat(PQ):PQ;if(i>=L.length)return result();const q=L[i];
+app.innerHTML=head(i,L.length)+'<p class="mut">ข้อ '+(i+1)+' จาก '+L.length+'</p><h2>'+q.q+'</h2>'+q.a.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o[0]+'</button>').join('');
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.a[+b.dataset.j];
+if(typeof o[1]==='string')st.ax.push(o[1]);else{st.pts[o[1]]++;if(q.tie)st.q7=o[1]}
+ask(i+1)})}
+function grade(v){return v>=90?'S':v>=80?'A':v>=65?'B':v>=50?'C':'D'}
+function result(){
+if(st.path==='B')st.mb=st.ax.join('');
+const p=st.pts.slice();p[BASE[st.mb]]+=2;
+const mx=Math.max.apply(null,p),tied=[];p.forEach((v,i)=>{if(v===mx)tied.push(i)});
+st.w=tied.indexOf(st.q7)>=0?st.q7:tied[0];
+st.mix=p.filter(v=>v>0).length>=4;if(st.mix)st.w=4;
+const r=rng(Date.now()+st.mb.charCodeAt(0)*977);
+st.stats=p.map((v,i)=>Math.min(99,Math.round(38+v*13+r()*12)));
+if(st.mix){for(let i=0;i<4;i++)st.stats[i]=Math.round(58+r()*22);st.stats[4]=Math.round(90+r()*9)}
+else st.stats[st.w]=Math.min(99,Math.max(st.stats[st.w],Math.round(88+r()*10)));
+const f=F[st.w],t=TT[st.mb];
+app.innerHTML='<div class="hero" style="background:linear-gradient(160deg,'+f.c+','+f.c2+')"><div class="em">'+f.e+'</div><div class="big">'+f.line+' · '+st.mb+'</div><div style="font-size:18px">“'+t[1]+'”</div></div>'+
+'<h2>รสที่ใช่สำหรับคุณ: '+f.n+'</h2><p><b>'+f.k+'</b>'+(st.mix?' · คำตอบของคุณหลากหลายมาก จึงได้ “สายมิกซ์”':'')+'</p><p>พี่โก๋บอกว่า: “'+f.msg+'”</p><h2 style="font-size:19px">ค่าพลังของคุณ</h2>'+
+['ชิล','ซ่า','กวน','เฟรนด์ลี่','มิกซ์'].map((n,i)=>'<div class="row"><b>'+n+'</b><div class="bar"><i style="width:'+st.stats[i]+'%;background:'+F[i].c+'"></i></div><span>'+grade(st.stats[i])+'</span></div>').join('')+
+'<button class="btn" id="go">สร้าง Signature Card ของฉัน</button><button class="link" id="rs">ทำควิซใหม่</button>';
+document.getElementById('go').onclick=profile;document.getElementById('rs').onclick=intro}
+function profile(){
+app.innerHTML='<h2>ใส่ชื่อและรูปของคุณ</h2><p class="mut">รูปถูกแปลงบนเครื่องของคุณเท่านั้น ไม่ถูกอัปโหลดหรือเก็บไว้</p><input class="field" id="nm" maxlength="14" placeholder="ชื่อเล่น (ไม่เกิน 14 ตัวอักษร)"><p style="margin-top:16px">รูปของคุณ (ไม่บังคับ)</p><input type="file" id="ph" accept="image/*"><img class="pv" id="pv" alt="ตัวอย่างรูป"><button class="btn" id="mk">พี่โก๋ ออกการ์ดให้เลย</button><button class="link" id="sk">ข้ามรูป ใช้ไอคอนรสแทน</button>';
+document.getElementById('ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{st.photo=im;const pv=document.getElementById('pv');pv.src=rd.result;pv.style.display='block'};im.src=rd.result};rd.readAsDataURL(f)};
+document.getElementById('sk').onclick=()=>{st.photo=null;document.getElementById('mk').click()};
+document.getElementById('mk').onclick=makeCard}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+async function makeCard(){
+const nm=(document.getElementById('nm').value||'').trim()||'เพื่อนพี่โก๋';
+const btn=document.getElementById('mk');btn.disabled=true;btn.textContent='กำลังสร้างการ์ด…';
+const f=F[st.w],t=TT[st.mb],W=720,H=1100,FN='Kanit,"Noto Sans Thai",sans-serif';
+const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+try{await Promise.all([document.fonts.load('800 30px Kanit'),document.fonts.load('500 20px Kanit')])}catch(e){}
+const serial='KOH-'+String(Math.floor(1000000+Math.random()*9000000));
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,f.c);g.addColorStop(1,f.c2);x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(255,255,255,.16)';for(let yy=0;yy<H;yy+=28)for(let xx=(yy/28%2)*14;xx<W;xx+=28){x.beginPath();x.arc(xx,yy,5,0,7);x.fill()}
+x.lineWidth=10;x.strokeStyle='#1d1512';rr(x,14,14,W-28,H-28,28);x.stroke();
+x.fillStyle='#fff';x.textAlign='left';x.font='800 28px '+FN;x.fillText('KOH CULTURE · SIGNATURE CARD',48,72);
+const px=48,py=92,pw=624,ph=520,o=document.createElement('canvas');o.width=312;o.height=260;const ox=o.getContext('2d');
+if(st.photo){const im=st.photo,s=Math.max(312/im.width,260/im.height),w=im.width*s,h=im.height*s;ox.drawImage(im,(312-w)/2,(260-h)/2,w,h);
+const d=ox.getImageData(0,0,312,260),a=d.data,pal=[[29,21,18],hex(f.c),hex(f.c2),[255,243,214]];
+for(let i=0;i<a.length;i+=4){let l=(.3*a[i]+.59*a[i+1]+.11*a[i+2])/255;l=(l-.5)*1.25+.5;const k=l<.28?0:l<.52?1:l<.78?2:3;a[i]=pal[k][0];a[i+1]=pal[k][1];a[i+2]=pal[k][2]}
+ox.putImageData(d,0,0)}else{ox.fillStyle=f.c2;ox.fillRect(0,0,312,260);ox.font='150px serif';ox.textAlign='center';ox.fillText(f.e,156,185)}
+x.save();rr(x,px,py,pw,ph,22);x.clip();x.imageSmoothingEnabled=false;x.drawImage(o,px,py,pw,ph);x.restore();
+x.lineWidth=8;x.strokeStyle='#1d1512';rr(x,px,py,pw,ph,22);x.stroke();
+x.fillStyle='#1d1512';rr(x,px+22,py+ph-72,400,54,12);x.fill();
+x.fillStyle='#fff';x.font='800 34px '+FN;if(x.measureText(nm).width>360)x.font='800 26px '+FN;x.fillText(nm,px+40,py+ph-33);
+x.fillStyle='#fffaf0';x.lineWidth=6;rr(x,48,632,624,104,18);x.fill();x.stroke();
+x.fillStyle='#1d1512';x.font='800 40px '+FN;x.fillText(f.line+' · '+st.mb,70,684);x.font='500 25px '+FN;x.fillText('“'+t[1]+'”',70,720);
+x.fillStyle='rgba(255,250,240,.92)';rr(x,48,756,306,250,18);x.fill();rr(x,372,756,300,250,18);x.fill();
+const cx=201,cy=888,R=96,lab=['ชิล','ซ่า','กวน','เฟรนด์ลี่','มิกซ์'];
+const pt=(i,r)=>{const an=-Math.PI/2+i*2*Math.PI/5;return[cx+Math.cos(an)*r,cy+Math.sin(an)*r]};
+x.lineWidth=2;x.strokeStyle='rgba(29,21,18,.35)';[.5,1].forEach(k=>{x.beginPath();for(let i=0;i<5;i++){const q=pt(i,R*k);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.closePath();x.stroke()});
+x.beginPath();st.stats.forEach((v,i)=>{const q=pt(i,R*v/100);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();
+x.fillStyle=f.c+'cc';x.fill();x.lineWidth=4;x.strokeStyle='#1d1512';x.stroke();
+x.fillStyle='#1d1512';x.font='600 20px '+FN;x.textAlign='center';lab.forEach((n,i)=>{const q=pt(i,R+24);x.fillText(n,q[0],q[1]+7)});
+x.textAlign='left';x.fillStyle=f.c;x.font='800 18px '+FN;x.fillText('STAND',394,790);
+x.font='64px serif';x.fillStyle='#1d1512';x.fillText(f.e,392,858);
+x.font='800 28px '+FN;x.fillText(t[0],478,826);x.fillText(f.noun,478,860);
+x.font='500 20px '+FN;f.ab.forEach((l,i)=>x.fillText(l,392,914+i*30));
+x.fillStyle='#1d1512';rr(x,36,1020,W-72,54,14);x.fill();
+x.fillStyle='#fff';x.textAlign='center';x.font='600 23px '+FN;x.fillText('รสแนะนำ: '+f.n+' · '+f.k+'  |  No.'+serial,W/2,1055);
+const url=c.toDataURL('image/png');
+app.innerHTML='<h2>Signature Card ของ '+'<span id="nn"></span></h2><img class="cardimg" alt="Signature Card" src="'+url+'"><p><b>กดค้างที่รูป</b> เพื่อบันทึกลงเครื่อง แล้วโพสต์พร้อมแท็กเพื่อนว่า “แก๊งเธอสายไหน”</p><p class="mut">ต้นแบบนี้ยังไม่รวม Team-up และ Power Up ด้วย QR บนซอง</p><button class="btn" id="again">ทำใหม่อีกครั้ง</button>';
+document.getElementById('nn').textContent=nm;
+document.getElementById('again').onclick=intro}
+intro();
+</script>
+</body>
+</html>
